@@ -1,256 +1,256 @@
 {
-  "date": "2026-11-30",
-  "generated": "2026-11-30T09:44:23.209561",
+  "date": "2026-12-11",
+  "generated": "2026-12-11T09:56:09.870362",
   "rankings": [
     {
-      "code": "sh512890",
+      "code": "sh588200",
       "rank": 1,
-      "score": 0.1237
+      "score": 1.0484
     },
     {
       "code": "sh588080",
       "rank": 2,
-      "score": 0.0609
+      "score": 0.9291
     },
     {
-      "code": "sh588200",
+      "code": "sz159981",
       "rank": 3,
-      "score": 0.0559
-    },
-    {
-      "code": "sh510050",
-      "rank": 4,
-      "score": 0.0228
+      "score": 0.5546
     },
     {
       "code": "sz159985",
-      "rank": 5,
-      "score": 0.0039
-    },
-    {
-      "code": "sh511010",
-      "rank": 6,
-      "score": 0.0027
-    },
-    {
-      "code": "sh513290",
-      "rank": 7,
-      "score": 0.0021
+      "rank": 4,
+      "score": 0.425
     },
     {
       "code": "sz159995",
+      "rank": 5,
+      "score": 0.4111
+    },
+    {
+      "code": "sh513290",
+      "rank": 6,
+      "score": 0.3451
+    },
+    {
+      "code": "sh513310",
+      "rank": 7,
+      "score": 0.2816
+    },
+    {
+      "code": "sh510050",
       "rank": 8,
-      "score": 0.0013
+      "score": 0.0815
     },
     {
       "code": "sh512040",
       "rank": 9,
-      "score": -0.0085
-    },
-    {
-      "code": "sh513690",
-      "rank": 10,
-      "score": -0.0242
-    },
-    {
-      "code": "sh513080",
-      "rank": 11,
-      "score": -0.0381
-    },
-    {
-      "code": "sh510300",
-      "rank": 12,
-      "score": -0.0392
-    },
-    {
-      "code": "sz159529",
-      "rank": 13,
-      "score": -0.0496
-    },
-    {
-      "code": "sh511220",
-      "rank": 14,
-      "score": -0.103
+      "score": 0.0381
     },
     {
       "code": "sh512220",
-      "rank": 15,
-      "score": -0.1042
+      "rank": 10,
+      "score": 0.0376
     },
     {
-      "code": "sh510210",
-      "rank": 16,
-      "score": -0.1104
-    },
-    {
-      "code": "sh563360",
-      "rank": 17,
-      "score": -0.1223
-    },
-    {
-      "code": "sz159819",
-      "rank": 18,
-      "score": -0.1575
+      "code": "sh511010",
+      "rank": 11,
+      "score": 0.0335
     },
     {
       "code": "sh588020",
-      "rank": 19,
-      "score": -0.1654
+      "rank": 12,
+      "score": 0.0306
     },
     {
-      "code": "sz159381",
-      "rank": 20,
-      "score": -0.178
+      "code": "sz159819",
+      "rank": 13,
+      "score": 0.0099
     },
     {
-      "code": "sz159732",
-      "rank": 21,
-      "score": -0.1986
-    },
-    {
-      "code": "sz159920",
-      "rank": 22,
-      "score": -0.1994
-    },
-    {
-      "code": "sz159967",
-      "rank": 23,
-      "score": -0.2182
-    },
-    {
-      "code": "sh515880",
-      "rank": 24,
-      "score": -0.2225
+      "code": "sh510210",
+      "rank": 14,
+      "score": 0.0061
     },
     {
       "code": "sh510500",
-      "rank": 25,
-      "score": -0.2236
-    },
-    {
-      "code": "sh561380",
-      "rank": 26,
-      "score": -0.2305
-    },
-    {
-      "code": "sh511380",
-      "rank": 27,
-      "score": -0.2348
-    },
-    {
-      "code": "sz159559",
-      "rank": 28,
-      "score": -0.2468
-    },
-    {
-      "code": "sh513310",
-      "rank": 29,
-      "score": -0.2478
-    },
-    {
-      "code": "sz159201",
-      "rank": 30,
-      "score": -0.2548
-    },
-    {
-      "code": "sz159915",
-      "rank": 31,
-      "score": -0.2562
-    },
-    {
-      "code": "sh513400",
-      "rank": 32,
-      "score": -0.2841
-    },
-    {
-      "code": "sz159981",
-      "rank": 33,
-      "score": -0.2926
-    },
-    {
-      "code": "sh513500",
-      "rank": 34,
-      "score": -0.3256
+      "rank": 15,
+      "score": 0.0046
     },
     {
       "code": "sz159667",
-      "rank": 35,
-      "score": -0.3466
+      "rank": 16,
+      "score": 0.002
     },
     {
-      "code": "sh513130",
-      "rank": 36,
-      "score": -0.3733
+      "code": "sh515880",
+      "rank": 17,
+      "score": 0.0005
     },
     {
-      "code": "sh563300",
-      "rank": 37,
-      "score": -0.3785
+      "code": "sz159381",
+      "rank": 18,
+      "score": 0.0003
     },
     {
-      "code": "sh515790",
-      "rank": 38,
-      "score": -0.3884
-    },
-    {
-      "code": "sh513050",
-      "rank": 39,
-      "score": -0.3927
-    },
-    {
-      "code": "sh512100",
-      "rank": 40,
-      "score": -0.4048
-    },
-    {
-      "code": "sh563230",
-      "rank": 41,
-      "score": -0.4201
-    },
-    {
-      "code": "sh513100",
-      "rank": 42,
-      "score": -0.4331
-    },
-    {
-      "code": "sz159792",
-      "rank": 43,
-      "score": -0.4564
-    },
-    {
-      "code": "sh512660",
-      "rank": 44,
-      "score": -0.4573
-    },
-    {
-      "code": "sh513520",
-      "rank": 45,
-      "score": -0.4609
-    },
-    {
-      "code": "sh518880",
-      "rank": 46,
-      "score": -0.5613
-    },
-    {
-      "code": "sh512400",
-      "rank": 47,
-      "score": -0.5785
+      "code": "sh563360",
+      "rank": 19,
+      "score": -0.0
     },
     {
       "code": "sh501018",
+      "rank": 20,
+      "score": -0.0001
+    },
+    {
+      "code": "sh510300",
+      "rank": 21,
+      "score": -0.0001
+    },
+    {
+      "code": "sz159559",
+      "rank": 22,
+      "score": -0.0003
+    },
+    {
+      "code": "sh511220",
+      "rank": 23,
+      "score": -0.0021
+    },
+    {
+      "code": "sh512100",
+      "rank": 24,
+      "score": -0.0022
+    },
+    {
+      "code": "sh512660",
+      "rank": 25,
+      "score": -0.0022
+    },
+    {
+      "code": "sh512890",
+      "rank": 26,
+      "score": -0.003
+    },
+    {
+      "code": "sz159967",
+      "rank": 27,
+      "score": -0.003
+    },
+    {
+      "code": "sh561380",
+      "rank": 28,
+      "score": -0.0047
+    },
+    {
+      "code": "sz159732",
+      "rank": 29,
+      "score": -0.0072
+    },
+    {
+      "code": "sz159915",
+      "rank": 30,
+      "score": -0.0185
+    },
+    {
+      "code": "sh511380",
+      "rank": 31,
+      "score": -0.0217
+    },
+    {
+      "code": "sh563300",
+      "rank": 32,
+      "score": -0.0217
+    },
+    {
+      "code": "sz159201",
+      "rank": 33,
+      "score": -0.0226
+    },
+    {
+      "code": "sh563230",
+      "rank": 34,
+      "score": -0.0228
+    },
+    {
+      "code": "sh512400",
+      "rank": 35,
+      "score": -0.0231
+    },
+    {
+      "code": "sh513500",
+      "rank": 36,
+      "score": -0.0275
+    },
+    {
+      "code": "sh513080",
+      "rank": 37,
+      "score": -0.052
+    },
+    {
+      "code": "sh513520",
+      "rank": 38,
+      "score": -0.0561
+    },
+    {
+      "code": "sh513100",
+      "rank": 39,
+      "score": -0.0617
+    },
+    {
+      "code": "sz159529",
+      "rank": 40,
+      "score": -0.0863
+    },
+    {
+      "code": "sh518880",
+      "rank": 41,
+      "score": -0.1113
+    },
+    {
+      "code": "sh513400",
+      "rank": 42,
+      "score": -0.1507
+    },
+    {
+      "code": "sz161226",
+      "rank": 43,
+      "score": -0.1917
+    },
+    {
+      "code": "sh513690",
+      "rank": 44,
+      "score": -0.2152
+    },
+    {
+      "code": "sh515790",
+      "rank": 45,
+      "score": -0.2306
+    },
+    {
+      "code": "sz159920",
+      "rank": 46,
+      "score": -0.3118
+    },
+    {
+      "code": "sh513050",
+      "rank": 47,
+      "score": -0.3215
+    },
+    {
+      "code": "sh513130",
       "rank": 48,
-      "score": -0.6022
+      "score": -0.3607
     },
     {
       "code": "sz159980",
       "rank": 49,
-      "score": -0.6911
+      "score": -0.3642
     },
     {
-      "code": "sz161226",
+      "code": "sz159792",
       "rank": 50,
-      "score": -0.7093
+      "score": -0.4508
     }
   ]
 }
