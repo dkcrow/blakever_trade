@@ -1,0 +1,98 @@
+{
+  "initial_cash": 1000000.0,
+  "cash": 32.067194158094935,
+  "positions": {
+    "01177": {
+      "name": "中国生物制药",
+      "shares": 83389,
+      "cost_price": 5.996,
+      "last_price": 5.99,
+      "change_pct": 1.01,
+      "buy_date": "2026-12-16",
+      "buy_time": "16:44",
+      "vote": 7
+    },
+    "02162": {
+      "name": "康诺亚-B",
+      "shares": 6626,
+      "cost_price": 75.4253,
+      "last_price": 75.35,
+      "change_pct": 0.4,
+      "buy_date": "2026-12-16",
+      "buy_time": "16:44",
+      "vote": 7
+    }
+  },
+  "trades": [
+    {
+      "date": "2026-12-16",
+      "time": "16:44",
+      "label": "港股午盘 [14:00]",
+      "action": "BUY",
+      "code": "01177",
+      "name": "中国生物制药",
+      "price": 5.996,
+      "raw_price": 5.99,
+      "shares": 83389,
+      "amount": 499999.61,
+      "commission": 100.0,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 999400.5
+    },
+    {
+      "date": "2026-12-16",
+      "time": "16:44",
+      "label": "港股午盘 [14:00]",
+      "action": "BUY",
+      "code": "02162",
+      "name": "康诺亚-B",
+      "price": 75.4253,
+      "raw_price": 75.35,
+      "shares": 6626,
+      "amount": 499768.37,
+      "commission": 99.95,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 998801.28
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-12-16",
+      "time": "16:45",
+      "label": "港股午盘 [14:00]",
+      "value": 998801.28,
+      "cash": 32.07,
+      "ret_pct": -0.1199,
+      "holdings": [
+        {
+          "code": "01177",
+          "name": "中国生物制药",
+          "shares": 83389,
+          "price": 5.99,
+          "cost": 5.996
+        },
+        {
+          "code": "02162",
+          "name": "康诺亚-B",
+          "shares": 6626,
+          "price": 75.35,
+          "cost": 75.4253
+        }
+      ]
+    }
+  ],
+  "last_trade_date": "2026-12-16",
+  "prev_qualified": [
+    "01177",
+    "02162",
+    "02418",
+    "00981"
+  ],
+  "created": "2026-12-16 16:44:31"
+}

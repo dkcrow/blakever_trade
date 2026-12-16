@@ -1,0 +1,97 @@
+{
+  "initial_cash": 1000000.0,
+  "cash": 147.59568523598136,
+  "positions": {
+    "NET": {
+      "name": "Cloudflare",
+      "shares": 1453,
+      "cost_price": 343.8835,
+      "last_price": 343.54,
+      "change_pct": 10.27,
+      "buy_date": "2026-12-16",
+      "buy_time": "16:44",
+      "vote": 7
+    },
+    "WDC": {
+      "name": "西部数据",
+      "shares": 1595,
+      "cost_price": 313.4732,
+      "last_price": 313.16,
+      "change_pct": -0.69,
+      "buy_date": "2026-12-16",
+      "buy_time": "16:44",
+      "vote": 7
+    }
+  },
+  "trades": [
+    {
+      "date": "2026-12-16",
+      "time": "16:44",
+      "label": "美股午盘 [23:00]",
+      "action": "BUY",
+      "code": "NET",
+      "name": "Cloudflare",
+      "price": 343.8835,
+      "raw_price": 343.54,
+      "shares": 1453,
+      "amount": 499662.78,
+      "commission": 99.93,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 999400.9
+    },
+    {
+      "date": "2026-12-16",
+      "time": "16:44",
+      "label": "美股午盘 [23:00]",
+      "action": "BUY",
+      "code": "WDC",
+      "name": "西部数据",
+      "price": 313.4732,
+      "raw_price": 313.16,
+      "shares": 1595,
+      "amount": 499989.69,
+      "commission": 100.0,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 998801.42
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-12-16",
+      "time": "16:45",
+      "label": "美股午盘 [23:00]",
+      "value": 998801.42,
+      "cash": 147.6,
+      "ret_pct": -0.1199,
+      "holdings": [
+        {
+          "code": "NET",
+          "name": "Cloudflare",
+          "shares": 1453,
+          "price": 343.54,
+          "cost": 343.8835
+        },
+        {
+          "code": "WDC",
+          "name": "西部数据",
+          "shares": 1595,
+          "price": 313.16,
+          "cost": 313.4732
+        }
+      ]
+    }
+  ],
+  "last_trade_date": "2026-12-16",
+  "prev_qualified": [
+    "NET",
+    "WDC",
+    "COHR"
+  ],
+  "created": "2026-12-16 16:44:17"
+}
