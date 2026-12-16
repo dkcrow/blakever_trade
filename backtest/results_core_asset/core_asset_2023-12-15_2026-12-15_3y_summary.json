@@ -1,0 +1,44 @@
+{
+  "strategy": "核心资产多窗口投票轮动 (聚宽85092)",
+  "backtest_period": "2023-12-15 ~ 2026-12-15",
+  "trading_days": 726,
+  "initial_cash": 1000000,
+  "final_value": 4687221.65,
+  "total_return_pct": 368.72,
+  "cagr_pct": 70.95,
+  "max_drawdown_pct": 24.43,
+  "max_dd_end": "2026-12-15",
+  "sharpe_ratio": 1.9775,
+  "calmar_ratio": 2.9038,
+  "total_trades": 624,
+  "buy_trades": 313,
+  "sell_trades": 311,
+  "win_rate_pct": 47.27,
+  "avg_win_pct": 5.34,
+  "avg_loss_pct": -2.54,
+  "yearly_returns_pct": {
+    "2023": 0.61,
+    "2024": 58.11,
+    "2025": 89.92,
+    "2026": 55.14
+  },
+  "benchmark_hs300_pct": 51.42,
+  "params": {
+    "window_set": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "topk": 4,
+    "min_pass": 4,
+    "score_cap": 5.0,
+    "target_num": 2,
+    "buf_rank": 2,
+    "slippage": 0.001,
+    "commission": 0.0002
+  }
+}

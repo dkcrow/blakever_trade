@@ -1,0 +1,78 @@
+{
+  "核心资产投票(含滑点)": {
+    "final_value": 6883986.77,
+    "total_return_pct": 588.4,
+    "cagr_pct": 49.35,
+    "max_drawdown_pct": 24.43,
+    "sharpe": 1.63,
+    "calmar": 2.0196,
+    "trading_days": 1212,
+    "yearly": {
+      "2021": 0.58,
+      "2022": 35.85,
+      "2023": 8.11,
+      "2024": 58.17,
+      "2025": 89.93,
+      "2026": 55.14
+    },
+    "trades": 880,
+    "win_rate_pct": 46.92
+  },
+  "核心资产投票(无滑点)": {
+    "final_value": 10634474.24,
+    "total_return_pct": 963.45,
+    "cagr_pct": 63.48,
+    "max_drawdown_pct": 22.28,
+    "sharpe": 1.9679,
+    "calmar": 2.8495,
+    "trading_days": 1212,
+    "yearly": {
+      "2021": 0.87,
+      "2022": 46.42,
+      "2023": 13.73,
+      "2024": 75.67,
+      "2025": 110.3,
+      "2026": 71.37
+    },
+    "trades": 880,
+    "win_rate_pct": 50.34
+  },
+  "七星172": {
+    "final_value": 1780643.47,
+    "total_return_pct": 78.06,
+    "cagr_pct": 12.75,
+    "max_drawdown_pct": 53.8,
+    "sharpe": 0.5498,
+    "calmar": 0.2369,
+    "trading_days": 1212,
+    "yearly": {
+      "2021": 0.0,
+      "2022": 0.5,
+      "2023": 12.23,
+      "2024": 19.77,
+      "2025": 66.88,
+      "2026": -21.01
+    },
+    "trades": 869,
+    "win_rate_pct": 46.31
+  },
+  "七星QMT": {
+    "final_value": 5086588.29,
+    "total_return_pct": 408.66,
+    "cagr_pct": 40.24,
+    "max_drawdown_pct": 41.31,
+    "sharpe": 1.0699,
+    "calmar": 0.9742,
+    "trading_days": 1212,
+    "yearly": {
+      "2021": 0.0,
+      "2022": 41.32,
+      "2023": 13.74,
+      "2024": 17.26,
+      "2025": 48.93,
+      "2026": 81.21
+    },
+    "trades": 589,
+    "win_rate_pct": 46.6
+  }
+}
