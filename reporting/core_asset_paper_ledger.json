@@ -1,0 +1,61 @@
+{
+  "initial_cash": 1000000.0,
+  "cash": 92.85005830001319,
+  "positions": {
+    "588080": {
+      "name": "科创50ETF",
+      "shares": 364000,
+      "cost_price": 1.3734,
+      "last_price": 1.372,
+      "change_pct": -0.15,
+      "buy_date": "2026-12-16",
+      "buy_time": "15:28",
+      "vote": 7
+    },
+    "513290": {
+      "name": "纳指生物ETF",
+      "shares": 262100,
+      "cost_price": 1.9069,
+      "last_price": 1.905,
+      "change_pct": -1.4,
+      "buy_date": "2026-12-16",
+      "buy_time": "15:28",
+      "vote": 7
+    }
+  },
+  "trades": [],
+  "nav_history": [
+    {
+      "date": "2026-12-16",
+      "time": "15:28",
+      "label": "午盘推荐 [14:00]",
+      "value": 998801.35,
+      "cash": 92.85,
+      "ret_pct": -0.1199,
+      "holdings": [
+        {
+          "code": "588080",
+          "name": "科创50ETF",
+          "shares": 364000,
+          "price": 1.372,
+          "cost": 1.3734
+        },
+        {
+          "code": "513290",
+          "name": "纳指生物ETF",
+          "shares": 262100,
+          "price": 1.905,
+          "cost": 1.9069
+        }
+      ]
+    }
+  ],
+  "last_trade_date": "2026-12-16",
+  "prev_qualified": [
+    "588080",
+    "513290",
+    "513310",
+    "512040"
+  ],
+  "created": "2026-12-16 15:28:56"
+}
