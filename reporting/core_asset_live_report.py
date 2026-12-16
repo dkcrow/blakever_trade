@@ -119,6 +119,10 @@ def _fetch_realtime_westock(codes):
                             col['chg'] = i
                         elif h == 'prev_close':
                             col['prev'] = i
+                        elif h == 'time':
+                            col['time'] = i
+                        elif h == 'volume':
+                            col['vol'] = i
                     in_table = True
                 continue
             if all(p.replace('-', '').replace(':', '') == '' for p in parts):
@@ -143,8 +147,19 @@ def _fetch_realtime_westock(codes):
                         prev = float(parts[col['prev']])
                     except Exception:
                         pass
+                qdate = ''
+                if 'time' in col:
+                    qdate = parts[col['time']].strip()
+                vol = 0.0
+                if 'vol' in col:
+                    try:
+                        vol = float(parts[col['vol']])
+                    except Exception:
+                        pass
                 key = raw[2:] if raw[:2] in ('sh', 'sz') else raw
-                prices[key] = {'price': p, 'change_pct': round(chg, 2), 'prev_close': prev}
+                prices[key] = {'price': p, 'change_pct': round(chg, 2),
+                               'prev_close': prev, 'quote_date': qdate,
+                               'volume': vol, 'source': 'westock'}
     except Exception as e:
         print('  [RT] westock 异常: %s' % e)
     return prices
@@ -173,29 +188,90 @@ def _fetch_realtime_sina(codes):
                 except (ValueError, IndexError):
                     continue
                 if cur > 0 and prev > 0:
-                    prices[key[2:]] = {'price': cur, 'change_pct': round((cur - prev) / prev * 100, 2),
-                                       'prev_close': prev}
+                    # 新浪字段: f[30]=日期, f[31]=时间, f[8]=成交量
+                    qdate = f[30].strip() if len(f) > 30 else ''
+                    qtime = f[31].strip() if len(f) > 31 else ''
+                    vol = 0.0
+                    if len(f) > 8:
+                        try:
+                            vol = float(f[8])
+                        except (ValueError, IndexError):
+                            pass
+                    prices[key[2:]] = {'price': cur,
+                                       'change_pct': round((cur - prev) / prev * 100, 2),
+                                       'prev_close': prev,
+                                       'quote_date': qdate,
+                                       'quote_time': qtime,
+                                       'volume': vol,
+                                       'source': 'sina'}
         except Exception as e:
             print('  [RT] sina 异常: %s' % e)
     return prices
 
 
+# 覆盖率阈值: 低于此比例视为行情不可信
+MIN_COVERAGE = 0.90
+
+
 def fetch_realtime_prices(codes):
+    """三级兜底 + 逐只补齐 + 覆盖率校验
+
+    改进点(相比旧版):
+      1. L1 部分成功时, 用 L2 补齐缺失标的, 而非直接判定成功
+      2. 返回覆盖率与陈旧标的清单, 供报告提示
+      3. 覆盖率 < MIN_COVERAGE 视为失败, 触发告警
+    """
     global _realtime_source
-    p = _fetch_realtime_westock(codes)
-    if p:
-        _realtime_source = 'westock'
-        print('  [RT] L1-westock OK: %d/%d' % (len(p), len(codes)))
-        return p
-    print('  [RT] L1-westock 失败, 尝试 L2-sina...')
-    p = _fetch_realtime_sina(codes)
-    if p:
-        _realtime_source = 'sina'
-        print('  [RT] L2-sina OK: %d/%d' % (len(p), len(codes)))
-        return p
-    _realtime_source = None
-    print('  [RT] ⚠️ 全部渠道失败!')
-    return {}
+    p1 = _fetch_realtime_westock(codes)
+    missing = [c for c in codes if c not in p1]
+    if p1:
+        print('  [RT] L1-westock: %d/%d' % (len(p1), len(codes)))
+    if missing:
+        print('  [RT] L1 缺失 %d 只, 用 L2-sina 补齐: %s'
+              % (len(missing), ','.join(missing[:10]) + ('...' if len(missing) > 10 else '')))
+        p2 = _fetch_realtime_sina(missing)
+        if p2:
+            print('  [RT] L2-sina 补齐: %d/%d' % (len(p2), len(missing)))
+        merged = dict(p1)
+        merged.update(p2)
+    else:
+        merged = dict(p1)
+
+    if not merged:
+        _realtime_source = None
+        print('  [RT] ⚠️ 全部渠道失败!')
+        return {}
+
+    coverage = len(merged) / float(len(codes))
+    _realtime_source = ('westock' if not missing else
+                        ('westock+sina' if p1 else 'sina'))
+    still_missing = [c for c in codes if c not in merged]
+    print('  [RT] 源=%s | 覆盖 %d/%d (%.1f%%)' %
+          (_realtime_source, len(merged), len(codes), coverage * 100))
+    if still_missing:
+        print('  [RT] ⚠️ 仍缺失 %d 只: %s' % (len(still_missing), ','.join(still_missing)))
+
+    # 行情新鲜度校验: quote_date 早于最新交易日视为陈旧
+    today = get_latest_trading_date()
+    stale = []
+    for c, v in merged.items():
+        qd = (v.get('quote_date') or '').strip()
+        if qd and qd != today:
+            stale.append((c, qd))
+    if stale:
+        print('  [RT] ⚠️ 行情日期非最新交易日(%s)的标的 %d 只: %s'
+              % (today, len(stale), ','.join('%s@%s' % x for x in stale[:8])))
+
+    merged['_meta'] = {
+        'source': _realtime_source,
+        'coverage': coverage,
+        'expected': len(codes),
+        'got': len(merged),
+        'missing': still_missing,
+        'stale': stale,
+        'expected_date': today,
+    }
+    return merged
 
 
 # ================================================================
@@ -353,12 +429,39 @@ def _rank_table(data, title, note, prev_ranks, held_codes):
         % (C_HEAD, title, note, C_HEAD, SCORE_CAP, body))
 
 
-def build_html(rows, watch, vote, n_scored, label, rt_ok, today, paper=None):
+def build_html(rows, watch, vote, n_scored, label, rt_ok, today, paper=None, meta=None):
     warn = ''
     if not rt_ok:
         warn = ('<div style="background:#C62828;color:#fff;padding:12px 18px;border-radius:6px;'
                 'margin-bottom:12px;text-align:center;font-weight:bold;font-size:13px;">'
                 '⚠️ 实时行情全部渠道获取失败 — 本报告价格不可信，监控已失效</div>')
+
+    # ---- 行情数据质量 ----
+    quality_html = ''
+    if meta:
+        cov = meta.get('coverage', 0) * 100
+        stale = meta.get('stale') or []
+        missing = meta.get('missing') or []
+        src = meta.get('source', '-')
+        ok_cov = meta.get('coverage', 0) >= MIN_COVERAGE
+        bg = '#E8F5E9' if (ok_cov and not stale) else '#FFF3CD'
+        bd = '#4CAF50' if (ok_cov and not stale) else '#FFC107'
+        extra = ''
+        if stale:
+            extra += ('<div style="margin-top:6px;color:#C62828;">⚠️ 行情日期非最新交易日(%s)的标的 %d 只: %s</div>'
+                      % (meta.get('expected_date', ''), len(stale),
+                         ', '.join('%s@%s' % x for x in stale[:8])))
+        if missing:
+            extra += ('<div style="margin-top:6px;color:#C62828;">⚠️ 未获取到行情 %d 只: %s</div>'
+                      % (len(missing), ', '.join(missing[:12])))
+        quality_html = (
+            '<div style="background:%s;border:1px solid %s;padding:10px 14px;border-radius:6px;'
+            'margin-bottom:12px;font-size:12px;">'
+            '<b>📡 行情数据质量</b> &nbsp; 来源 <b>%s</b> &nbsp;|&nbsp; '
+            '覆盖率 <b>%d/%d (%.1f%%)</b> &nbsp;|&nbsp; 期望交易日 %s &nbsp;|&nbsp; '
+            '拉取时刻 %s%s</div>'
+            % (bg, bd, src, meta.get('got', 0), meta.get('expected', 0), cov,
+               meta.get('expected_date', ''), datetime.now().strftime('%H:%M:%S'), extra))
 
     held_codes = set(paper['ledger']['positions'].keys()) if paper else set()
     prev_ranks = paper.get('prev_ranks', {}) if paper else {}
@@ -567,12 +670,18 @@ def build_html(rows, watch, vote, n_scored, label, rt_ok, today, paper=None):
 %s
 %s
 %s
+%s
 <div style="background:#fff;padding:15px;border-radius:8px;margin-bottom:12px;font-size:12px;color:#555;">
 <b>策略说明</b>：每窗口 w 用近 w+1 个点(含当日实时价)做线性加权(1→2) log 最小二乘回归，
 得分 = 年化斜率(e^(slope×250)−1) × 加权R²。仅 0 &lt; 得分 ≤ %.1f 为"合格"，
 每窗口合格者按得分降序前 %d 名各记 1 票；跨窗口票数相加，<b>得票 ≥ %d（%d 窗口过半）</b>才可买入。
 持仓 %d 只等权，缓冲前 %d 名（跌出才卖），无合格标的时空仓持币。
 模拟交易成本：单边滑点 0.1%% + 佣金万2（最低5元），成交价=执行时刻实时价。
+</div>
+<div style="background:#fff;padding:15px;border-radius:8px;margin-bottom:12px;font-size:12px;color:#555;">
+<b>行情兜底机制</b>：L1 westock CLI(腾讯自选股) → L2 新浪财经 API 逐只补齐缺失标的。
+覆盖率低于 %.0f%% 判定监控失效并发告警邮件、终止任务；持仓标的若无实时价则<b>禁止交易</b>
+（宁可不交易，也不用陈旧价格决策）。严禁使用本地 CSV 收盘价冒充实时价。
 </div>
 <div style="text-align:center;font-size:10px;color:#aaa;margin-top:25px;padding-top:15px;border-top:1px solid #eee;">
     核心资产多窗口投票轮动 · Blakever Trade · %s<br>
@@ -581,8 +690,10 @@ def build_html(rows, watch, vote, n_scored, label, rt_ok, today, paper=None):
 </div>
 </body></html>""" % (
         label, today, (_realtime_source or '失败'), mode_str,
-        warn, acct_html, trade_html, hold_html, top_html, main_tbl, watch_tbl, recent_html,
+        warn, quality_html, acct_html, trade_html, hold_html, top_html,
+        main_tbl, watch_tbl, recent_html,
         SCORE_CAP, TOPK, MIN_PASS, len(WINDOW_SET), PT.TARGET_NUM, PT.BUF_RANK,
+        MIN_COVERAGE * 100,
         today, WINDOW_SET, TOPK, MIN_PASS, SCORE_CAP)
 
 
@@ -600,23 +711,47 @@ def send_email(subject, html, label):
     print('  [MAIL] 已发送: %s' % subject)
 
 
-def send_failure_alert(label):
+def send_failure_alert(label, meta=None, held_missing=None):
     now = datetime.now()
-    subject = '[核心资产投票] ⚠️ 实时行情获取失败 监控已失效 - %s' % now.strftime('%Y-%m-%d %H:%M')
+    if held_missing:
+        subject = '[核心资产投票] ⚠️ 持仓标的行情缺失 未执行交易 - %s' % now.strftime('%Y-%m-%d %H:%M')
+        title = '⚠️ 持仓标的实时行情缺失 — 未执行任何交易'
+        reason = ('<p>本次执行时，<b>当前持仓标的</b>的实时行情获取失败。'
+                  '为避免用陈旧价格做出错误买卖决策，本次<b>未执行任何模拟交易</b>，'
+                  '仅重估净值。</p>')
+        rows = ''.join(
+            '<tr><td style="padding:8px;border:1px solid #ddd;">%s</td>'
+            '<td style="padding:8px;border:1px solid #ddd;color:#C62828;">❌ 无实时价</td></tr>'
+            % x for x in held_missing)
+        guard = ('<b>持仓标的无实时价时禁止交易</b>：宁可不交易，也不用陈旧价格决策。'
+                 '下次任务执行时将自动恢复。</div>')
+    else:
+        subject = '[核心资产投票] ⚠️ 实时行情获取失败 监控已失效 - %s' % now.strftime('%Y-%m-%d %H:%M')
+        title = '⚠️ 实时行情获取失败 — 监控已失效'
+        cov = ''
+        if meta:
+            cov = ('<p>覆盖率 <b>%d/%d (%.1f%%)</b>，低于阈值 %.0f%%。</p>'
+                   % (meta.get('got', 0), meta.get('expected', 0),
+                      meta.get('coverage', 0) * 100, MIN_COVERAGE * 100))
+        reason = ('<p>核心资产投票任务于 <b>%s</b> 执行时，实时行情渠道均失败或覆盖率不足：</p>%s'
+                  % (now.strftime('%Y-%m-%d %H:%M'), cov))
+        rows = ('<tr><td style="padding:8px;border:1px solid #ddd;">L1: westock CLI (腾讯自选股)</td>'
+                '<td style="padding:8px;border:1px solid #ddd;color:#C62828;">❌ 失败</td></tr>'
+                '<tr><td style="padding:8px;border:1px solid #ddd;">L2: 新浪财经 API</td>'
+                '<td style="padding:8px;border:1px solid #ddd;color:#C62828;">❌ 失败</td></tr>')
+        guard = '<b>严禁使用CSV收盘价冒充实时价，本次不生成排行报告，未执行任何模拟交易。</b></div>'
+
     body = ('<html><body style="font-family:\'Microsoft YaHei\',sans-serif;max-width:600px;margin:20px auto;">'
-            '<h2 style="color:#C62828;">⚠️ 实时行情获取失败 — 监控已失效</h2>'
-            '<p>核心资产投票任务于 <b>%s</b> 执行时，所有实时行情渠道均失败：</p>'
+            '<h2 style="color:#C62828;">%s</h2>'
+            '%s'
             '<table style="border-collapse:collapse;width:100%%;margin:10px 0;">'
-            '<tr style="background:#FFEBEE;"><td style="padding:8px;border:1px solid #ddd;"><b>渠道</b></td>'
+            '<tr style="background:#FFEBEE;"><td style="padding:8px;border:1px solid #ddd;"><b>渠道/标的</b></td>'
             '<td style="padding:8px;border:1px solid #ddd;"><b>状态</b></td></tr>'
-            '<tr><td style="padding:8px;border:1px solid #ddd;">L1: westock CLI (腾讯自选股)</td>'
-            '<td style="padding:8px;border:1px solid #ddd;color:#C62828;">❌ 失败</td></tr>'
-            '<tr><td style="padding:8px;border:1px solid #ddd;">L2: 新浪财经 API</td>'
-            '<td style="padding:8px;border:1px solid #ddd;color:#C62828;">❌ 失败</td></tr></table>'
+            '%s</table>'
             '<div style="background:#FFF3CD;border:1px solid #FFC107;padding:12px;border-radius:4px;">'
-            '<b>严禁使用CSV收盘价冒充实时价，本次不生成排行报告，未执行任何模拟交易。</b></div>'
+            '%s'
             '<p style="color:#888;font-size:11px;">核心资产投票 · Blakever Trade · 自动告警</p>'
-            '</body></html>' % now.strftime('%Y-%m-%d %H:%M'))
+            '</body></html>' % (title, reason, rows, guard))
     try:
         send_email(subject, body, label)
         return True
@@ -664,11 +799,18 @@ def main():
     last = close_df.index[-1]
     print('  池 %d 只 | K线最新 %s' % (close_df.shape[1], last.date()))
 
-    print('\n[2/5] 获取实时行情(三级兜底)...')
+    print('\n[2/5] 获取实时行情(三级兜底 + 逐只补齐 + 覆盖率校验)...')
     realtime = fetch_realtime_prices(POOL)
+    meta = realtime.pop('_meta', None)
     if not realtime:
         print('\n[FATAL] 实时行情全部失败, 发送告警并终止')
         send_failure_alert(args.label)
+        sys.exit(1)
+    if meta and meta['coverage'] < MIN_COVERAGE:
+        print('\n[FATAL] 行情覆盖率 %.1f%% 低于阈值 %.0f%%, 发送告警并终止'
+              % (meta['coverage'] * 100, MIN_COVERAGE * 100))
+        print('  缺失: %s' % ','.join(meta['missing']))
+        send_failure_alert(args.label, meta=meta)
         sys.exit(1)
 
     print('\n[3/5] 计算多窗口投票排名...')
@@ -690,6 +832,23 @@ def main():
     if args.trade:
         print('\n[4/5] 执行模拟交易...')
         led = PT.load_ledger(reset=args.reset_ledger)
+
+        # 持仓标的实时价缺失 -> 禁止交易(宁可不交易, 不用陈旧价决策)
+        held_missing = ['%s %s(%s)' % (p['name'], c, c)
+                        for c, p in led['positions'].items()
+                        if not (realtime.get(c) or {}).get('price')]
+        if held_missing:
+            print('  [GUARD] 持仓标的实时价缺失, 本次禁止交易:')
+            for x in held_missing:
+                print('    - %s' % x)
+            if not args.no_email:
+                send_failure_alert(args.label, held_missing=held_missing)
+            print('  [GUARD] 已发告警邮件, 仅重估净值(用上次价格), 不执行任何买卖')
+            PT.mark_to_market(led, realtime)
+            PT.record_nav(led, now.strftime('%Y-%m-%d'), args.label)
+            PT.save_ledger(led)
+            sys.exit(1)
+
         PT.mark_to_market(led, realtime)
 
         # 一致性守卫: 有持仓但无成交记录 = 账本损坏, 提示重置
@@ -739,7 +898,8 @@ def main():
 
     print('\n[5/5] 生成报告...')
     html = build_html(rows, watch, vote, n_scored, args.label,
-                      bool(realtime), now.strftime('%Y-%m-%d %H:%M'), paper=paper)
+                      bool(realtime), now.strftime('%Y-%m-%d %H:%M'),
+                      paper=paper, meta=meta)
     fp = REPORT_DIR / ('核心资产投票报告_%s.html' % now.strftime('%Y%m%d_%H%M'))
     fp.write_text(html, encoding='utf-8')
     print('  报告: %s' % fp)
