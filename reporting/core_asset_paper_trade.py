@@ -178,6 +178,8 @@ def execute_trades(led, ranked, vote, prices, date_str, label, names):
                     'reason': '投票%d票 达标买入' % vote.get(code, 0),
                     'total_value': round(total_value(led), 2),
                 })
+    # 关键: 成交明细必须持久化到账本, 否则"最近20条交易记录"永远为空
+    led.setdefault('trades', []).extend(trades)
     return trades
 
 

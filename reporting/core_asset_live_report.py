@@ -692,6 +692,11 @@ def main():
         led = PT.load_ledger(reset=args.reset_ledger)
         PT.mark_to_market(led, realtime)
 
+        # 一致性守卫: 有持仓但无成交记录 = 账本损坏, 提示重置
+        if led['positions'] and not led.get('trades'):
+            print('  [WARN] 账本异常: 有 %d 只持仓但成交记录为空, 建议加 --reset-ledger 重建'
+                  % len(led['positions']))
+
         prev_ranks = {}
         for i, c in enumerate(led.get('prev_qualified') or []):
             prev_ranks[c] = i + 1

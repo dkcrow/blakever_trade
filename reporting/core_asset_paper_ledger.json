@@ -9,7 +9,7 @@
       "last_price": 1.372,
       "change_pct": -0.15,
       "buy_date": "2026-12-16",
-      "buy_time": "15:28",
+      "buy_time": "15:38",
       "vote": 7
     },
     "513290": {
@@ -19,15 +19,52 @@
       "last_price": 1.905,
       "change_pct": -1.4,
       "buy_date": "2026-12-16",
-      "buy_time": "15:28",
+      "buy_time": "15:38",
       "vote": 7
     }
   },
-  "trades": [],
+  "trades": [
+    {
+      "date": "2026-12-16",
+      "time": "15:38",
+      "label": "午盘推荐 [14:00]",
+      "action": "BUY",
+      "code": "588080",
+      "name": "科创50ETF",
+      "price": 1.3734,
+      "raw_price": 1.372,
+      "shares": 364000,
+      "amount": 499907.41,
+      "commission": 99.98,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 999400.61
+    },
+    {
+      "date": "2026-12-16",
+      "time": "15:38",
+      "label": "午盘推荐 [14:00]",
+      "action": "BUY",
+      "code": "513290",
+      "name": "纳指生物ETF",
+      "price": 1.9069,
+      "raw_price": 1.905,
+      "shares": 262100,
+      "amount": 499799.8,
+      "commission": 99.96,
+      "pnl_pct": null,
+      "pnl_amt": null,
+      "vote": 7,
+      "reason": "投票7票 达标买入",
+      "total_value": 998801.35
+    }
+  ],
   "nav_history": [
     {
       "date": "2026-12-16",
-      "time": "15:28",
+      "time": "15:38",
       "label": "午盘推荐 [14:00]",
       "value": 998801.35,
       "cash": 92.85,
@@ -57,5 +94,5 @@
     "513310",
     "512040"
   ],
-  "created": "2026-12-16 15:28:56"
+  "created": "2026-12-16 15:38:35"
 }
